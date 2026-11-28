@@ -24,6 +24,26 @@ Statistical, gradient-boosting and deep forecasters compared side by side, publi
 | --- | --- | --- | --- |
 | POST | `/v1/forecasts` | Python | Backtest all models on a history and return the best model's forecast with an 80% interval |
 | POST | `/api/v1/forecasts/reorder-plan` | Java | Reorder point and order quantity from a forecast |
+- **Real data from Kaggle**: a loader for the Store Item Demand Forecasting Challenge (`ml/store_item.py`) that backtests all models on many store-item series and reports the leaderboard and win counts
+
+## Train on real Kaggle data
+
+The tests and demos use built-in synthetic data, so everything runs offline. To train on the
+real Kaggle competition (open its page once and accept the rules so the API may download it) [`demand-forecasting-kernels-only`](https://www.kaggle.com/competitions/demand-forecasting-kernels-only):
+
+**In GitHub Actions (no setup on your machine)**
+1. On kaggle.com open **Settings, API, Create New Token** (downloads `kaggle.json`).
+2. In this repository open **Settings, Secrets and variables, Actions** and add `KAGGLE_USERNAME`
+   and `KAGGLE_KEY` from that file.
+3. Open **Actions, Train on Kaggle data, Run workflow**. Metrics appear in the run summary and the
+   trained model is attached as an artifact.
+
+**Locally**
+```bash
+cd python
+uv sync --group data            # installs the Kaggle client
+uv run python -m forecasting.ml.train --source kaggle --download --data data/raw --series 20 --metrics metrics.json
+```
 
 
 ## Architecture
