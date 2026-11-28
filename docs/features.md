@@ -21,6 +21,9 @@
 
 ## Train on real Kaggle data
 
+**Run it in the browser:** the public Kaggle notebook [Which Forecaster Wins? Store-Item Demand Backtest](https://www.kaggle.com/code/saadshafi/which-forecaster-wins-store-item-demand-backtest) trains on the real data with this
+repository's code and shows the results. Its source is in the `notebooks/` folder.
+
 The tests and demos use built-in synthetic data, so everything runs offline. To train on the
 real Kaggle competition (open its page once and accept the rules so the API may download it) [`demand-forecasting-kernels-only`](https://www.kaggle.com/competitions/demand-forecasting-kernels-only):
 
